@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Catalog from './pages/Catalog';
 import ARMode from './pages/ARMode';
+import Presentation from "./pages/Presentacion.jsx";
 
 function App() {
     return (
@@ -14,6 +15,7 @@ function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/catalog" element={<Catalog />} />
                         <Route path="/ar" element={<ARMode />} />
+                        <Route path="/presentacion" element={<Presentation />} />
                     </Routes>
                 </main>
             </div>
