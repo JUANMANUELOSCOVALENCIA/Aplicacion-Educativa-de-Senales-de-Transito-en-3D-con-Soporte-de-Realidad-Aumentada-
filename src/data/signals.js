@@ -162,46 +162,6 @@ export const signals = [
         forma: "Círculo",
         colores: "Fondo blanco, borde rojo, dos autos negros tachados"
     },
-    {
-        id: 9,
-        nombre: "Prohibido Estacionar",
-        categoria: "Reglamentarias",
-        subcategoria: "Prohibición",
-        descripcion: "No está permitido estacionar el vehículo en esta zona. Sí puede detenerse brevemente para subir o bajar pasajeros.",
-        modelPath: "/models/prohibido-estacionar.glb",
-        markerPath: "/markers/prohibido-estacionar-marker.patt",
-        normativa: "Ley 3988 - Artículo 52",
-        multa: "Bs. 200 (más grúa Bs. 150)",
-        color: "#3182CE",
-        examen: {
-            importancia: "MEDIA",
-            preguntaFrecuente: "¿Diferencia entre prohibido estacionar y prohibido detenerse?",
-            respuestaCorrecta: "Prohibido estacionar: puede detenerse brevemente. Prohibido detenerse: NO puede parar",
-            errorComun: "Estacionar 'solo un momento'"
-        },
-        forma: "Círculo",
-        colores: "Fondo azul, borde rojo, E tachada"
-    },
-    {
-        id: 10,
-        nombre: "Parada Obligatoria (Buses)",
-        categoria: "Reglamentarias",
-        subcategoria: "Obligación",
-        descripcion: "Parada obligatoria para buses de transporte público. Los buses deben detenerse en este punto.",
-        modelPath: "/models/parada-bus.glb",
-        markerPath: "/markers/parada-bus-marker.patt",
-        normativa: "Ley 3988 - Artículo 47",
-        multa: "Bs. 300 (para conductores de buses)",
-        color: "#38A169",
-        examen: {
-            importancia: "BAJA",
-            preguntaFrecuente: "¿Puedo estacionar en una parada de bus?",
-            respuestaCorrecta: "No, está prohibido obstruir paradas de transporte público",
-            errorComun: "Estacionar 'solo un momento' en parada de bus"
-        },
-        forma: "Cuadrado o rectángulo",
-        colores: "Fondo azul, símbolo blanco"
-    },
 ];
 
 // Categorías para filtrado
@@ -283,3 +243,13 @@ export const signalsInformativas = [
 export const signalsPrioridad = [
     // Aquí agregarás las de prioridad después
 ];
+export const modelScales = {
+    1: 1.0,    // Alto - tamaño normal
+    2: 50.0,    // Ceda el Paso - 50% más grande (era muy pequeño)
+    3: 2.5,    // Velocidad Máxima 80
+    4: 2.5,    // Velocidad Mínima 40
+    5: 2.5,    // Prohibido Girar Izq
+    6: 2.5,    // Prohibido Girar Der
+    7: 2.5,    // Prohibido U-Turn
+    8: 2.5,    // Prohibido Adelantar
+};

@@ -12,10 +12,9 @@ function App() {
                 <Navbar />
                 <main className="flex-1 overflow-hidden">
                     <Routes>
-                        <Route path="/" element={<Home />} />
+                        <Route path="/" element={<Presentation />} />
                         <Route path="/catalog" element={<Catalog />} />
                         <Route path="/ar" element={<ARMode />} />
-                        <Route path="/presentacion" element={<Presentation />} />
                     </Routes>
                 </main>
             </div>

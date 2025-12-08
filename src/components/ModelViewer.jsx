@@ -4,7 +4,6 @@ import { Suspense, useState, useEffect } from 'react';
 
 function Model({ modelPath }) {
     const { scene } = useGLTF(modelPath);
-
     return (
         <Center>
             <primitive object={scene} />
@@ -21,7 +20,7 @@ function LoadingBox() {
     );
 }
 
-function ModelViewer({ modelPath }) {
+function ModelViewer({ modelPath, scale = 1.0 }) {
     const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
@@ -34,12 +33,12 @@ function ModelViewer({ modelPath }) {
             height: isMobile ? '100%' : '500px',
             borderRadius: '12px',
             overflow: 'hidden',
-            background: 'linear-gradient(to bottom, #2d3748, #1a202c)',
+            background: 'linear-gradient(to bottom, #2d3748, #1a202c)'
         }}>
             <Canvas
                 key={modelPath}
                 camera={{
-                    position: isMobile ? [0, 1, 2.5] : [0, 1.5, 4],
+                    position: isMobile ? [0, 1 * scale, 2.5 * scale] : [0, 1.5 * scale, 4 * scale],
                     fov: isMobile ? 50 : 45,
                     near: 0.1,
                     far: 1000
@@ -59,7 +58,9 @@ function ModelViewer({ modelPath }) {
                     />
                     <pointLight position={[0, 3, 0]} intensity={0.5} />
 
-                    <Model modelPath={modelPath} />
+                    <group scale={[scale, scale, scale]}>
+                        <Model modelPath={modelPath} />
+                    </group>
 
                     <ContactShadows
                         position={[0, -1, 0]}

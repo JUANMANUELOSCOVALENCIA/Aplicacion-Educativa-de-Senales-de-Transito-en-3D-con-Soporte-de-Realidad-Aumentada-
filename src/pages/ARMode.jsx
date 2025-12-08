@@ -14,16 +14,16 @@ function ARMode() {
     }, []);
 
     return (
-        <div className="h-full flex flex-col bg-gray-900">
+        <div className="h-full flex flex-col bg-slate-900">
             {/* Info superior */}
-            <div className="bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-2.5 md:py-3 shadow-lg flex items-center justify-between flex-shrink-0">
+            <div className="bg-blue-600 px-4 py-2.5 md:py-3 shadow-lg flex items-center justify-between flex-shrink-0">
                 <div>
                     <h1 className="text-base md:text-xl font-bold text-white">Modo AR</h1>
                     <p className="text-xs text-white/80 hidden md:block">Apunta al marcador impreso</p>
                 </div>
                 <button
                     onClick={() => setInstructions(true)}
-                    className="p-2 bg-white/20 rounded-lg hover:bg-white/30 transition-base"
+                    className="p-2 bg-white/20 rounded-lg hover:bg-white/30 transition-all"
                 >
                     <FaInfoCircle className="text-white text-lg" />
                 </button>
@@ -41,15 +41,15 @@ function ARMode() {
                 {/* Instrucciones overlay */}
                 {instructions && (
                     <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-10">
-                        <div className="bg-white rounded-2xl p-4 md:p-6 max-w-md w-full shadow-2xl">
+                        <div className="bg-slate-800 rounded-2xl p-4 md:p-6 max-w-md w-full shadow-2xl border border-slate-700">
                             <div className="flex items-center justify-between mb-4">
-                                <h2 className="text-lg md:text-xl font-bold text-gray-800 flex items-center gap-2">
-                                    <FaQrcode className="text-purple-600" />
+                                <h2 className="text-lg md:text-xl font-bold text-white flex items-center gap-2">
+                                    <FaQrcode className="text-blue-500" />
                                     Cómo usar AR
                                 </h2>
                                 <button
                                     onClick={() => setInstructions(false)}
-                                    className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
+                                    className="text-gray-400 hover:text-gray-300 text-2xl leading-none"
                                 >
                                     ×
                                 </button>
@@ -65,7 +65,7 @@ function ARMode() {
 
                             <button
                                 onClick={() => setInstructions(false)}
-                                className="w-full mt-4 px-4 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold hover:scale-105 transition-base shadow-lg"
+                                className="w-full mt-4 px-4 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-all shadow-lg"
                             >
                                 Entendido, comenzar
                             </button>
@@ -74,14 +74,14 @@ function ARMode() {
                 )}
 
                 {/* Indicador de cámara */}
-                <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-lg flex items-center gap-2">
+                <div className="absolute top-4 left-4 bg-slate-800/90 backdrop-blur-sm px-3 py-2 rounded-lg flex items-center gap-2 border border-slate-700">
                     <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
                     <span className="text-white text-xs font-medium">Cámara activa</span>
                 </div>
             </div>
 
             {/* Tips inferior - Solo desktop */}
-            <div className="hidden md:block bg-gray-800 px-4 py-3 border-t border-gray-700">
+            <div className="hidden md:block bg-slate-800 px-4 py-3 border-t border-slate-700">
                 <div className="flex items-center justify-center gap-6 text-xs text-gray-300">
                     <div className="flex items-center gap-2">
                         <FaCheckCircle className="text-green-500" />
@@ -104,10 +104,10 @@ function ARMode() {
 function Step({ number, text }) {
     return (
         <div className="flex items-start gap-3">
-            <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center flex-shrink-0">
+            <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
                 <span className="text-white text-xs md:text-sm font-bold">{number}</span>
             </div>
-            <p className="text-sm md:text-base text-gray-700 leading-relaxed">{text}</p>
+            <p className="text-sm md:text-base text-gray-300 leading-relaxed">{text}</p>
         </div>
     );
 }

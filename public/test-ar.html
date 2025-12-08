@@ -78,8 +78,8 @@
                 gltf-model="/models/senal_alto.glb"
                 scale="0.5 0.5 0.5"
                 position="0 0.5 0"
-                rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                rotation="0 90 0"
+                >
         </a-entity>
     </a-marker>
 
@@ -94,10 +94,10 @@
 
         <a-entity
                 gltf-model="/models/ceda_el_paso.glb"
-                scale="0.5 0.5 0.5"
+                scale="5 5 5"
                 position="0 0.5 0"
                 rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                >
         </a-entity>
     </a-marker>
 
@@ -109,13 +109,14 @@
             smoothTolerance="0.2"
             smoothThreshold="1"
             minConfidence="0.2">
-
-        <a-entity
-                gltf-model="/models/max.glb"
-                scale="0.5 0.5 0.5"
-                position="0 0.5 0"
-                rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+        <a-entity position="0 0 0">
+            <a-entity
+                    gltf-model="/models/max.glb"
+                    scale="1 1 1"
+                    position="-1 0 -2"
+                    rotation="0 0 0"
+            >
+            </a-entity>
         </a-entity>
     </a-marker>
 
@@ -130,10 +131,10 @@
 
         <a-entity
                 gltf-model="/models/min.glb"
-                scale="0.5 0.5 0.5"
-                position="0 0.5 0"
+                scale="1 1 1"
+                position="0 0 -1"
                 rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                >
         </a-entity>
     </a-marker>
 
@@ -148,10 +149,10 @@
 
         <a-entity
                 gltf-model="/models/no_giro_izq.glb"
-                scale="0.5 0.5 0.5"
-                position="0 0.5 0"
+                scale="1 1 1"
+                position="0 0 -1.5"
                 rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                >
         </a-entity>
     </a-marker>
 
@@ -166,10 +167,10 @@
 
         <a-entity
                 gltf-model="/models/no_giro_der.glb"
-                scale="0.5 0.5 0.5"
-                position="0 0.5 0"
+                scale="1 1 1"
+                position="-1 0 -1.5"
                 rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                >
         </a-entity>
     </a-marker>
     <a-marker
@@ -186,24 +187,43 @@
                 scale="0.5 0.5 0.5"
                 position="0 0.5 0"
                 rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                >
         </a-entity>
     </a-marker>
     <a-marker
             type="pattern"
-            url="/markers/alto.patt"
+            url="/markers/adelantar.patt"
             smooth="true"
             smoothCount="5"
             smoothTolerance="0.2"
             smoothThreshold="1"
             minConfidence="0.2">
 
-        <a-entity
-                gltf-model="/models/senal_alto.glb"
-                scale="0.5 0.5 0.5"
-                position="0 0.5 0"
-                rotation="0 0 0"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+        <a-entity position="0 0 0">
+            <a-entity
+                    gltf-model="/models/no_adelantar.glb"
+                    scale="1 1 1"
+                    position="-1 0 -2"
+                    rotation="0 0 0">
+            </a-entity>
+        </a-entity>
+    </a-marker>
+    <a-marker
+            type="pattern"
+            url="/markers/u.patt"
+            smooth="true"
+            smoothCount="5"
+            smoothTolerance="0.2"
+            smoothThreshold="1"
+            minConfidence="0.2">
+        <a-entity position="0 0 0">
+            <a-entity
+                    gltf-model="/models/no_giro_u.glb"
+                    scale="1 1 1"
+                    position="-1.8 0 -1.5"
+                    rotation="0 0 0"
+            >
+            </a-entity>
         </a-entity>
     </a-marker>
 
@@ -218,10 +238,13 @@
     // Nombres de señales para mostrar
     const signalNames = {
         '/markers/alto.patt': 'ALTO / STOP',
-        '/markers/ceda.patt': 'CEDA EL PASO',
-        '/markers/velocidad40.patt': 'VELOCIDAD 40',
-        '/markers/velocidad60.patt': 'VELOCIDAD 60',
-        // Agrega más aquí cuando tengas más marcadores
+        '/markers/cedaelpaso.patt': 'CEDA EL PASO',
+        '/markers/max.patt': 'MAX',
+        '/markers/min.patt': 'MIN',
+        '/markers/izq.patt': 'IZQUIERDA',
+        '/markers/der.patt': 'DERECHA',
+        '/markers/adelantar.patt': 'ADELANTAR',
+        '/markers/u.patt': 'U'
     };
 
     // Detectar todos los marcadores
